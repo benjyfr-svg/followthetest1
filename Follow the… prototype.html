@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow the… · Music and forced migration</title>
+<style>
+:root{--bg:#f4efe6;--fg:#1d1a16;--mut:#6b6358;--line:#d8cfbf;--card:#ebe4d6;--accent:#b4472b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110f;--fg:#efe8da;--mut:#a39a8a;--line:#3a342d;--card:#1f1b17;--accent:#e08a66}}
+:root[data-theme="dark"]{--bg:#14110f;--fg:#efe8da;--mut:#a39a8a;--line:#3a342d;--card:#1f1b17;--accent:#e08a66}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:70rem;margin:0 auto;padding:1.5rem 1.25rem}
+h1,h2{font-weight:400;line-height:1.15;margin:0 0 .6rem}
+.intro{max-width:38rem;margin:1rem auto 0;text-align:center}
+.intro h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.intro p{color:var(--mut);margin:.4rem 0}
+.ring{position:relative;width:min(92vw,680px);aspect-ratio:1;margin:1.5rem auto 2rem}
+.center{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.2rem,4.2vw,2.3rem);line-height:1.2;pointer-events:none}
+.center em{font-style:italic;color:var(--accent);min-height:1.2em;transition:opacity .3s}
+.tile{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--bg);padding:0;cursor:pointer;color:#fff;font:inherit;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 45% 40%),hsl(var(--h) 50% 20%));transition:transform .25s,box-shadow .25s}
+.tile:hover,.tile:focus-visible{transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 3px var(--accent);z-index:2;outline:none}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;inset:auto 0 12% 0;font-size:clamp(.55rem,1.6vw,.8rem);line-height:1.1;padding:0 .3rem}
+.hint{text-align:center;color:var(--mut);font-size:.9rem}
+.back{display:inline-block;margin-bottom:1rem;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.story{display:none}
+body.in-story .home{display:none}
+body.in-story .story{display:block}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.stage{position:sticky;top:1rem;height:min(80vh,34rem);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.stage svg{width:100%;height:100%}
+.stage .land{fill:none;stroke:var(--line);stroke-width:1}
+.route{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.stage circle{fill:var(--accent)}
+.stage .cap{position:absolute;left:1rem;bottom:.6rem;font-size:.8rem;color:var(--mut)}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step small{color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.video,.ph{background:var(--card);border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:1rem}
+.video{aspect-ratio:16/9;margin:2rem 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.stats div{background:var(--card);border-radius:12px;padding:1.2rem;text-align:center}
+.stats b{display:block;font-size:2.2rem;font-weight:400;color:var(--accent)}
+.stats span{color:var(--mut);font-size:.85rem}
+@media (max-width:720px){.layout{grid-template-columns:1fr}.stage{top:.5rem;height:34vh;z-index:3}.step{min-height:60vh}.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="home wrap">
+  <div class="intro">
+    <h1>Music and forced migration</h1>
+    <p>When people are forced to move, they carry things with them: a song, an instrument, a name, an idea. This exhibition does not map a crisis from above. It follows what travels.</p>
+    <p>Choose an image and follow it.</p>
+  </div>
+  <div class="ring" id="ring">
+    <div class="center"><span>follow the</span><em id="word">person</em></div>
+  </div>
+  <p class="hint">Sample images are placeholders. Each circle will hold a photograph.</p>
+</main>
+
+<main class="story wrap" id="story">
+  <a class="back" href="#home">← Back to the circle</a>
+  <h2 id="s-title"></h2>
+  <p id="s-sub" style="color:var(--mut);max-width:38rem"></p>
+  <div class="layout">
+    <div class="stage" aria-label="Route map (placeholder)">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Stylised route between places">
+        <path class="land" d="M20 220 C60 170 90 190 130 150 S210 110 250 130 S340 90 380 60 M30 270 C100 250 160 260 230 235 S330 230 380 200"/>
+        <path class="route" id="route" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M50 230 C110 150 170 200 220 140 S320 120 350 70"/>
+        <circle cx="50" cy="230" r="6"/><circle id="mid" cx="220" cy="140" r="6" opacity="0"/><circle id="end" cx="350" cy="70" r="6" opacity="0"/>
+      </svg>
+      <div class="cap">Placeholder route. Replace with a real map (Leaflet or a static SVG).</div>
+    </div>
+    <div id="steps"></div>
+  </div>
+  <div class="video"><div>Video placeholder<br><small>Replace with &lt;video controls src="media/clip.mp4"&gt;</small></div></div>
+  <div class="stats" id="stats">
+    <div><b data-n="12400">0</b><span>sample figure A</span></div>
+    <div><b data-n="37">0</b><span>sample figure B</span></div>
+    <div><b data-n="1952">0</b><span>sample figure C</span></div>
+  </div>
+  <a class="back" href="#home">← Back to the circle</a>
+</main>
+
+<script>
+var cats={person:18,object:45,song:200,theory:280};
+var items=[["person","A singer in exile"],["song","A lullaby that crossed a border"],["object","An oud carried in a bag"],["theory","Diaspora and sound"],["person","A refugee-camp band"],["song","A protest song, renamed"],["object","A cassette tape"],["theory","Home as a repertoire"]];
+var ring=document.getElementById("ring"),word=document.getElementById("word"),timer=null,names=Object.keys(cats),idx=0;
+items.forEach(function(it,i){
+  var a=(i/items.length)*2*Math.PI-Math.PI/2,b=document.createElement("button");
+  b.className="tile";b.style.setProperty("--h",cats[it[0]]);
+  b.style.left=(50+39*Math.cos(a))+"%";b.style.top=(50+39*Math.sin(a))+"%";
+  b.setAttribute("aria-label","Follow the "+it[0]+": "+it[1]);
+  b.innerHTML='<span>'+it[1]+'</span>';/* swap for <img src="images/x.jpg" alt="..."> */
+  b.onmouseenter=b.onfocus=function(){setWord(it[0],true)};
+  b.onmouseleave=b.onblur=function(){setWord(null,false)};
+  b.onclick=function(){location.hash="story-"+i};
+  ring.appendChild(b);
+});
+function setWord(w,hold){
+  if(w){clearInterval(timer);timer=null;word.textContent=w}
+  else start();
+}
+function start(){
+  if(timer||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  timer=setInterval(function(){idx=(idx+1)%names.length;word.textContent=names[idx]},2600);
+}
+start();
+
+var obs=null,route=document.getElementById("route");
+var labels=["Where it begins","The journey","Where it lands"];
+function show(){
+  var m=/^#story-(\d+)$/.exec(location.hash),it=m&&items[+m[1]];
+  document.body.classList.toggle("in-story",!!it);
+  if(!it){window.scrollTo(0,0);return}
+  document.getElementById("s-title").textContent="Follow the "+it[0]+": "+it[1];
+  document.getElementById("s-sub").textContent="Placeholder story. Each step below will carry text, images or audio.";
+  var s=document.getElementById("steps");s.innerHTML="";
+  labels.forEach(function(l,i){
+    var d=document.createElement("div");d.className="step";d.dataset.i=i;
+    d.innerHTML="<small>"+(i+1)+" · "+l+"</small><h2>"+it[1]+"</h2><p>Replace this with your text. The route on the left advances as you scroll through the steps.</p>";
+    s.appendChild(d);
+  });
+  if(obs)obs.disconnect();
+  obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){
+      document.querySelectorAll(".step").forEach(function(x){x.classList.remove("on")});
+      e.target.classList.add("on");var i=+e.target.dataset.i;
+      route.style.transition="stroke-dashoffset 1s";route.setAttribute("stroke-dashoffset",[0.65,0.3,0][i]);
+      document.getElementById("mid").setAttribute("opacity",i>=1?1:0);
+      document.getElementById("end").setAttribute("opacity",i>=2?1:0);
+    }})},{rootMargin:"-40% 0px -40% 0px"});
+  document.querySelectorAll(".step").forEach(function(x){obs.observe(x)});
+  window.scrollTo(0,0);
+}
+var counted=false;
+new IntersectionObserver(function(es,o){es.forEach(function(e){
+  if(e.isIntersecting&&!counted){counted=true;
+    e.target.querySelectorAll("b").forEach(function(b){
+      var n=+b.dataset.n,t0=performance.now();
+      (function f(t){var p=Math.min((t-t0)/1200,1);b.textContent=Math.round(n*p).toLocaleString("en");if(p<1)requestAnimationFrame(f)})(t0);
+    })}})}).observe(document.getElementById("stats"));
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
